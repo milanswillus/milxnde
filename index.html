@@ -2,7 +2,9 @@
 <html>
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script src="./support.js"></script>
 </head>
 <body>
@@ -34,7 +36,7 @@
     @keyframes diceSettle { 0% { transform: scale(1.25) rotateY(20deg); } 60% { transform: scale(0.92) rotateY(-6deg); } 100% { transform: scale(1) rotateY(0deg); } }
     @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
     @keyframes clockBlink { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
-    body { margin: 0; }
+    html, body { margin: 0; padding: 0; background-color: #000000; color: #ffffff; min-height: 100%; }
     a { color: inherit; text-decoration: none; }
     a:hover { color: var(--accent); }
     ::-webkit-scrollbar { width: 4px; }
@@ -209,6 +211,15 @@ class Component extends DCLogic {
       text: dark ? '#ffffff' : '#000000',
       accent: '#e8221f'
     };
+
+    if (typeof document !== 'undefined' && document.body) {
+      document.documentElement.style.backgroundColor = colors.bg;
+      document.body.style.backgroundColor = colors.bg;
+      document.documentElement.style.color = colors.text;
+      document.body.style.color = colors.text;
+      const themeMeta = document.querySelector('meta[name="theme-color"]');
+      if (themeMeta) themeMeta.setAttribute('content', colors.bg);
+    }
 
     return {
       colors,
