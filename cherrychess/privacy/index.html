@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%226%22%20fill%3D%22%23e8221f%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2216%22%20font-size%3D%2219%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%3E%F0%9F%8D%92%3C%2Ftext%3E%3C%2Fsvg%3E">
 <title>cherry chess — privacy policy</title>
-<meta name="description" content="Privacy policy for Cherry Chess, the offline chess app for iPhone.">
+<meta name="description" content="Privacy policy for Cherry Chess, the chess app for iPhone.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,700&family=Archivo+Black&display=swap" rel="stylesheet">
@@ -37,26 +37,37 @@
     </header>
 
     <h1>🍒 cherry chess — privacy policy</h1>
-    <div class="date">effective july 15, 2026</div>
+    <div class="date">effective october 12, 2026</div>
 
     <div class="body">
       <h2>the short version</h2>
-      <p>Cherry Chess collects no data. None. The app has no servers, no accounts, no ads, no analytics, and no third-party SDKs.</p>
+      <p>Cherry Chess has no accounts, no ads, no analytics, and no tracking. Everything except online games runs on your device. When you play a friend online, the app sends what that game needs — the name you entered and your moves — to my game server, which deletes it shortly after the game.</p>
 
-      <h2>data collection</h2>
-      <p>Cherry Chess does not collect, transmit, or share any personal information. The app works entirely offline and never connects to the internet.</p>
+      <h2>on your device</h2>
+      <p>Your games, training progress, rating, and settings are stored only on your device. This data never leaves your device and is not accessible to me or anyone else. Deleting the app permanently deletes this data.</p>
 
-      <h2>local data</h2>
-      <p>Your games, training progress, and settings are stored only on your device. This data never leaves your device and is not accessible to me or anyone else. Deleting the app permanently deletes this data.</p>
+      <h2>online games</h2>
+      <p>Online games are optional. The app connects to my game server (play.milxn.de) only when you open or join a room. For that game it sends:</p>
+      <p>— the name you entered in the app (up to 24 characters), which your opponent sees. It doesn't have to be your real name.<br>
+      — your moves, the time control, draw offers, resignations, and the result.<br>
+      — random identifiers for the room and your seat, created for this one game.</p>
+      <p>The server keeps this only as long as the room exists: a room nobody joins is deleted after 10 minutes, a finished game 10 minutes after it ends (time for a rematch), and an abandoned game after 24 hours. While a room exists, it is also saved on the server so a game survives a restart; it is deleted from there together with the room. Your device keeps its own copy of the game in your history, like any other game.</p>
+
+      <h2>network data</h2>
+      <p>Like any server, the game server sees the IP address of the device connecting to it. It is used only to limit abuse (for example, guessing room codes), held in memory for a few minutes, and never written to disk or logs. Server logs contain only a short room identifier and events like "created" or "ended" — no names, no moves, no IP addresses.</p>
+      <p>Connections to the game server are encrypted (HTTPS) and pass through Cloudflare, which provides the secure tunnel to the server and processes connection data as part of that service under <a class="mail" href="https://www.cloudflare.com/privacypolicy/">Cloudflare's privacy policy</a>.</p>
+
+      <h2>update check</h2>
+      <p>To let you know when a new version is out, the app asks Apple's App Store (itunes.apple.com) about every 12 hours which version is current. The request contains only the app's identifier and is handled by Apple under its own privacy policy.</p>
 
       <h2>third parties</h2>
-      <p>Cherry Chess contains no third-party analytics, advertising, or tracking frameworks of any kind.</p>
+      <p>Cherry Chess contains no third-party analytics, advertising, or tracking frameworks of any kind. Your data is never sold or shared for advertising.</p>
 
       <h2>children</h2>
-      <p>Since no data is collected from anyone, no data is collected from children either.</p>
+      <p>Cherry Chess does not ask for age, email, or any other personal details. The only thing online games share is the name entered in the app — children should use a nickname.</p>
 
       <h2>changes</h2>
-      <p>If this policy ever changes (for example, if a future version adds an online feature), the update will be published on this page before it takes effect.</p>
+      <p>If this policy changes, the update will be published on this page before it takes effect.</p>
 
       <h2>contact</h2>
       <p>Questions about this policy? Email <a class="mail" href="mailto:support@cherrychess.milxn.de">support@cherrychess.milxn.de</a>.</p>
