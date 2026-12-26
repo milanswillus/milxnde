@@ -120,10 +120,27 @@
               <a href="https://cherrychrono.milxn.de/" target="_blank" rel="noopener noreferrer" style="font-size:14px; font-weight:400; text-transform:lowercase; letter-spacing:-0.2px; display:inline-block;">cherrychrono</a>
             </li>
             <li style="margin-bottom:16px;">
-              <a href="https://geo.milxn.de/" target="_blank" rel="noopener noreferrer" style="font-size:14px; font-weight:400; text-transform:lowercase; letter-spacing:-0.2px; display:inline-block;">umbra atlas</a>
+              <a href="#atlas" onClick="{{ goAtlas }}" style="font-size:14px; font-weight:400; text-transform:lowercase; letter-spacing:-0.2px; display:inline-block;">umbra atlas</a>
             </li>
             <li style="margin-bottom:0;">
               <a href="#menu" onClick="{{ goMenu }}" style="font-size:12px; font-weight:700; text-transform:lowercase; opacity:0.8; display:inline-block;">&lt; back</a>
+            </li>
+          </ul>
+        </nav>
+      </sc-if>
+
+      <!-- UMBRA ATLAS: web oder iOS -->
+      <sc-if value="{{ isAtlas }}" hint-placeholder-val="{{ false }}">
+        <nav key="{{ viewKey }}" class="panel" style="width:100%; animation:panelFlipIn 0.5s cubic-bezier(.2,.8,.2,1) both; transform-style:preserve-3d;">
+          <ul style="list-style:none; padding:0; margin:0 auto; width:150px; text-align:left;">
+            <li style="margin-bottom:16px;">
+              <a href="https://geo.milxn.de/" target="_blank" rel="noopener noreferrer" style="font-size:14px; font-weight:400; text-transform:lowercase; letter-spacing:-0.2px; display:inline-block;">web</a>
+            </li>
+            <li style="margin-bottom:16px;">
+              <a href="https://geo.milxn.de/ios/" target="_blank" rel="noopener noreferrer" style="font-size:14px; font-weight:400; text-transform:lowercase; letter-spacing:-0.2px; display:inline-block;">ios</a>
+            </li>
+            <li style="margin-bottom:0;">
+              <a href="#projects" onClick="{{ goProjects }}" style="font-size:12px; font-weight:700; text-transform:lowercase; opacity:0.8; display:inline-block;">&lt; back</a>
             </li>
           </ul>
         </nav>
@@ -225,6 +242,7 @@ class Component extends DCLogic {
 
   goMenu = (e) => { e && e.preventDefault(); this.setState(s => ({ view: 'menu', viewKey: s.viewKey + 1 })); };
   goProjects = (e) => { e && e.preventDefault(); this.setState(s => ({ view: 'projects', viewKey: s.viewKey + 1 })); };
+  goAtlas = (e) => { e && e.preventDefault(); this.setState(s => ({ view: 'atlas', viewKey: s.viewKey + 1 })); };
   goAbout = (e) => { e && e.preventDefault(); this.setState(s => ({ view: 'about', viewKey: s.viewKey + 1 })); };
   toggleTheme = (e) => { e && e.preventDefault(); this.setState(s => ({ theme: s.theme === 'dark' ? 'light' : 'dark' })); };
 
@@ -255,12 +273,14 @@ class Component extends DCLogic {
       isMenu: s.view === 'menu',
       isProjects: s.view === 'projects',
       isAbout: s.view === 'about',
+      isAtlas: s.view === 'atlas',
       viewKey: s.viewKey,
       handleLogoMove: this.handleLogoMove,
       resetTilt: this.resetTilt,
       goMenu: this.goMenu,
       goProjects: this.goProjects,
       goAbout: this.goAbout,
+      goAtlas: this.goAtlas,
       toggleTheme: this.toggleTheme,
       youtubeUrl: s.youtubeUrl
     };
